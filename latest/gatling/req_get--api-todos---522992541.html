@@ -132,14 +132,14 @@
                                         <tbody>
                                             <tr>
                                                 <td class="title">Min</td>
-                                                <td class="total">3</td>
-                                                <td class="ok">3</td>
+                                                <td class="total">2</td>
+                                                <td class="ok">2</td>
                                                 <td class="ko">-</td>
                                             </tr>
                                             <tr>
                                                 <td class="title">50th percentile</td>
-                                                <td class="total">4</td>
-                                                <td class="ok">4</td>
+                                                <td class="total">3</td>
+                                                <td class="ok">3</td>
                                                 <td class="ko">-</td>
                                             </tr>
                                             <tr>
@@ -150,32 +150,32 @@
                                             </tr>
                                             <tr>
                                                 <td class="title">95th percentile</td>
-                                                <td class="total">20</td>
-                                                <td class="ok">20</td>
-                                                <td class="ko">-</td>
-                                            </tr>
-                                            <tr>
-                                                <td class="title">99th percentile</td>
-                                                <td class="total">20</td>
-                                                <td class="ok">20</td>
-                                                <td class="ko">-</td>
-                                            </tr>
-                                            <tr>
-                                                <td class="title">Max</td>
-                                                <td class="total">20</td>
-                                                <td class="ok">20</td>
-                                                <td class="ko">-</td>
-                                            </tr>
-                                            <tr>
-                                                <td class="title">Mean</td>
                                                 <td class="total">7</td>
                                                 <td class="ok">7</td>
                                                 <td class="ko">-</td>
                                             </tr>
                                             <tr>
+                                                <td class="title">99th percentile</td>
+                                                <td class="total">7</td>
+                                                <td class="ok">7</td>
+                                                <td class="ko">-</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="title">Max</td>
+                                                <td class="total">7</td>
+                                                <td class="ok">7</td>
+                                                <td class="ko">-</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="title">Mean</td>
+                                                <td class="total">4</td>
+                                                <td class="ok">4</td>
+                                                <td class="ko">-</td>
+                                            </tr>
+                                            <tr>
                                                 <td class="title">Standard Deviation</td>
-                                                <td class="total">6</td>
-                                                <td class="ok">6</td>
+                                                <td class="total">1</td>
+                                                <td class="ok">1</td>
                                                 <td class="ko">-</td>
                                             </tr>
                                         </tbody>
@@ -219,19 +219,14 @@
 $('.nav-tooltip').popover({trigger:'hover'});
         setActiveMenu();
         
-Highcharts.setOptions({
-  global: { useUTC: false }
-});
-
 new Highcharts.Chart({
   chart: {
     renderTo: 'RangesContainerId',
     marginRight: 100
   },
-  credits: { enabled: false },
   legend: { enabled: false },
   title: {
-    text: '<span class="chart_title">Response Time Ranges</span>',
+    text: '\x3cspan class=\"chart_title\"\x3eResponse Time Ranges\x3c/span\x3e',
     useHTML: true
   },
   xAxis: {
@@ -250,7 +245,7 @@ new Highcharts.Chart({
     formatter: function() {
       var s;
       if (this.point.name) { // the pie chart
-        s = ''+ this.point.name +': '+ this.y +'% requests';
+        s = ''+ this.point.name +': '+ this.y + '% requests';
       } else {
         s = ''+ this.y + ' requests';
       }
@@ -324,24 +319,17 @@ new Highcharts.Chart({
     type: 'column',
     marginBottom: 60
   },
-  credits: { enabled: false },
   legend: {
     enabled: true,
     floating: true,
-    y: 5,
-    borderWidth: 0,
-    itemStyle: { fontWeight: "normal" },
-    symbolRadius: 0
+    y: 5
   },
   title: {
-    text: '<span class="chart_title">Response Time Distribution</span>',
+    text: '\x3cspan class=\"chart_title\"\x3eResponse Time Distribution\x3c/span\x3e',
     useHTML: true
   },
-  navigator: {
-    maskInside: false
-  },
   xAxis: {
-    categories: ['3', '4', '5', '19', '20'],
+    categories: ['2', '3', '4', '5', '7'],
     tickInterval: 20
   },
   yAxis: {
@@ -369,9 +357,8 @@ type: 'column',
 color: '#68b65c',
 name: 'OK',
 data: [
-  10.0,50.0,20.0,10.0,10.0
-],
-tooltip: { yDecimals: 0, ySuffix: 'ms' }
+  10.0,50.0,10.0,20.0,10.0
+]
 },
   	{
 type: 'column',
@@ -379,8 +366,7 @@ color: '#f15b4f',
 name: 'KO',
 data: [
   
-],
-tooltip: { yDecimals: 0, ySuffix: 'ms' }
+]
 }
   ]
 });
@@ -392,25 +378,19 @@ new Highcharts.StockChart({
     marginBottom: 60
   },
   colors: ['#c4fd90', '#7ff77f', '#6ff2ad', '#61ede6', '#58c7e0', '#4ea1d4', '#487ad9', '#3f52cc', '#7335dc', '#c73905', '#FFA900'],
-  credits: { enabled: false },
   legend: {
     enabled: true,
     floating: true,
-    y: -65,
-    borderWidth: 0,
-    itemStyle: { fontWeight: "normal" },
-    symbolRadius: 0
+    y: -65
   },
   title: {
-    text: '<span class="chart_title chart_title_">Response Time Percentiles over Time (OK)</span>',
+    text: '\x3cspan class=\"chart_title\"\x3eResponse Time Percentiles over Time (OK)\x3c/span\x3e',
     useHTML: true
   },
   navigator: {
-    maskInside: false,
     baseSeries: 9
   },
   rangeSelector: {
-    rangeSelector: { align: "left" },
     buttonSpacing: 0,
     buttonTheme: {
       fill: '#CFC9C6',
@@ -419,14 +399,12 @@ new Highcharts.StockChart({
       'stroke-width': 0.25,
       style: {
         color: '#000000',
-        fontWeight: 'bold',
+        fontWeight: 'bold'
       },
       states: {
-        stroke: '#92918C',
-        'stroke-width': 0.25,
         hover: {
           fill: '#92918C',
-          style: { color: 'black' }
+          style: { color: 'black', fontWeight: 'bold' }
         },
         select: {
           fill: '#FFA900',
@@ -434,32 +412,20 @@ new Highcharts.StockChart({
         }
       }
     },
-    buttons : [
-      {
-        type : 'minute',
-        count : 1,
-        text : '1m'
-      }, {
-        type : 'minute',
-        count : 10,
-        text : '10m'
-      }, {
-        type : 'hour',
-        count : 1,
-        text : '1h'
-      }, {
-        type : 'all',
-        count : 1,
-        text : 'All'
-      }
+    labelStyle: { color: '#8b897d' },
+    buttons: [
+      { type: 'minute', count: 1, text: '1m' },
+      { type: 'minute', count: 10, text: '10m' },
+      { type: 'hour', count: 1, text: '1h' },
+      { type: 'all', count: 1, text: 'All' }
     ],
-    selected : 3,
-    inputEnabled : false
+    selected: 3,
+    inputEnabled: false
   },
   xAxis: {
     type: 'datetime',
     ordinal: false,
-    maxZoom: 10000 // three days
+    minRange: 10000 // can't zoom in below 10 seconds
   },
   yAxis:[
     {
@@ -468,6 +434,7 @@ new Highcharts.StockChart({
       opposite: false
     }
   ],
+  tooltip: { valueSuffix: ' ms' },
   plotOptions: {
     arearange: { lineWidth: 1 },
     series: {
@@ -477,91 +444,71 @@ new Highcharts.StockChart({
   series: [
   
          {
-pointInterval: 1000,
 name: 'min',
-data: [[1794636616000, null], [1794636617000, 5], [1794636618000, 4], [1794636619000, 4], [1794636620000, 3]],
-tooltip: { yDecimals: 0, ySuffix: 'ms' },
+data: [[1797315640000, 7], [1797315641000, 5], [1797315642000, 3], [1797315643000, 3], [1797315644000, 2]],
 type : 'area',
 yAxis: 0,
 zIndex: 10
 },
          {
-pointInterval: 1000,
 name: '25%',
-data: [[1794636616000, null], [1794636617000, 8], [1794636618000, 4], [1794636619000, 4], [1794636620000, 3]],
-tooltip: { yDecimals: 0, ySuffix: 'ms' },
+data: [[1797315640000, 7], [1797315641000, 5], [1797315642000, 3], [1797315643000, 3], [1797315644000, 2]],
 type : 'area',
 yAxis: 0,
 zIndex: 9
 },
          {
-pointInterval: 1000,
 name: '50%',
-data: [[1794636616000, null], [1794636617000, 19], [1794636618000, 4], [1794636619000, 4], [1794636620000, 3]],
-tooltip: { yDecimals: 0, ySuffix: 'ms' },
+data: [[1797315640000, 7], [1797315641000, 5], [1797315642000, 3], [1797315643000, 3], [1797315644000, 2]],
 type : 'area',
 yAxis: 0,
 zIndex: 8
 },
          {
-pointInterval: 1000,
 name: '75%',
-data: [[1794636616000, null], [1794636617000, 19], [1794636618000, 5], [1794636619000, 4], [1794636620000, 4]],
-tooltip: { yDecimals: 0, ySuffix: 'ms' },
+data: [[1797315640000, 7], [1797315641000, 5], [1797315642000, 3], [1797315643000, 3], [1797315644000, 3]],
 type : 'area',
 yAxis: 0,
 zIndex: 7
 },
          {
-pointInterval: 1000,
 name: '80%',
-data: [[1794636616000, null], [1794636617000, 19], [1794636618000, 5], [1794636619000, 4], [1794636620000, 4]],
-tooltip: { yDecimals: 0, ySuffix: 'ms' },
+data: [[1797315640000, 7], [1797315641000, 5], [1797315642000, 3], [1797315643000, 3], [1797315644000, 3]],
 type : 'area',
 yAxis: 0,
 zIndex: 6
 },
          {
-pointInterval: 1000,
 name: '85%',
-data: [[1794636616000, null], [1794636617000, 20], [1794636618000, 5], [1794636619000, 4], [1794636620000, 4]],
-tooltip: { yDecimals: 0, ySuffix: 'ms' },
+data: [[1797315640000, 7], [1797315641000, 5], [1797315642000, 4], [1797315643000, 3], [1797315644000, 3]],
 type : 'area',
 yAxis: 0,
 zIndex: 5
 },
          {
-pointInterval: 1000,
 name: '90%',
-data: [[1794636616000, null], [1794636617000, 20], [1794636618000, 5], [1794636619000, 4], [1794636620000, 4]],
-tooltip: { yDecimals: 0, ySuffix: 'ms' },
+data: [[1797315640000, 7], [1797315641000, 5], [1797315642000, 4], [1797315643000, 3], [1797315644000, 3]],
 type : 'area',
 yAxis: 0,
 zIndex: 4
 },
          {
-pointInterval: 1000,
 name: '95%',
-data: [[1794636616000, null], [1794636617000, 20], [1794636618000, 5], [1794636619000, 4], [1794636620000, 4]],
-tooltip: { yDecimals: 0, ySuffix: 'ms' },
+data: [[1797315640000, 7], [1797315641000, 5], [1797315642000, 4], [1797315643000, 3], [1797315644000, 3]],
 type : 'area',
 yAxis: 0,
 zIndex: 3
 },
          {
-pointInterval: 1000,
 name: '99%',
-data: [[1794636616000, null], [1794636617000, 20], [1794636618000, 5], [1794636619000, 4], [1794636620000, 4]],
-tooltip: { yDecimals: 0, ySuffix: 'ms' },
+data: [[1797315640000, 7], [1797315641000, 5], [1797315642000, 4], [1797315643000, 3], [1797315644000, 3]],
 type : 'area',
 yAxis: 0,
 zIndex: 2
 },
          {
-pointInterval: 1000,
 name: 'max',
-data: [[1794636616000, null], [1794636617000, 20], [1794636618000, 5], [1794636619000, 4], [1794636620000, 4]],
-tooltip: { yDecimals: 0, ySuffix: 'ms' },
+data: [[1797315640000, 7], [1797315641000, 5], [1797315642000, 4], [1797315643000, 3], [1797315644000, 3]],
 type : 'area',
 yAxis: 0,
 zIndex: 1
@@ -575,21 +522,14 @@ new Highcharts.StockChart({
     zoomType: 'x',
     marginBottom: 60
   },
-  credits: { enabled: false },
   legend: {
     enabled: true,
     floating: true,
-    y: -65,
-    borderWidth: 0,
-    itemStyle: { fontWeight: "normal" },
-    symbolRadius: 0
+    y: -65
   },
   title: {
-    text: '<span class="chart_title">Number of requests per second</span>',
+    text: '\x3cspan class=\"chart_title\"\x3eNumber of requests per second\x3c/span\x3e',
     useHTML: true
-  },
-  navigator: {
-    maskInside: false
   },
   rangeSelector: {
     buttonSpacing: 0,
@@ -600,42 +540,28 @@ new Highcharts.StockChart({
       'stroke-width': 0.25,
       style: {
         color: '#000000',
-        fontWeight: 'bold',
+        fontWeight: 'bold'
       },
       states: {
-        stroke: '#000000',
-        'stroke-width': 0.25,
         hover: {
           fill: '#92918C',
-          style: { color: 'black' }
-         },
-         select: {
+          style: { color: 'black', fontWeight: 'bold' }
+        },
+        select: {
           fill: '#FFA900',
           style: { color: 'white' }
         }
       }
     },
-    buttons : [
-      {
-        type : 'minute',
-        count : 1,
-        text : '1m'
-      }, {
-        type : 'minute',
-        count : 10,
-        text : '10m'
-      }, {
-        type : 'hour',
-        count : 1,
-        text : '1h'
-      }, {
-        type : 'all',
-        count : 1,
-        text : 'All'
-      }
+    labelStyle: { color: '#8b897d' },
+    buttons: [
+      { type: 'minute', count: 1, text: '1m' },
+      { type: 'minute', count: 10, text: '10m' },
+      { type: 'hour', count: 1, text: '1h' },
+      { type: 'all', count: 1, text: 'All' }
     ],
-    selected : 3,
-    inputEnabled : false
+    selected: 3,
+    inputEnabled: false
   },
   plotOptions: {
     series: {
@@ -648,7 +574,7 @@ new Highcharts.StockChart({
   xAxis: {
     type: 'datetime',
     ordinal: false,
-    maxZoom: 10000 // three days
+    minRange: 10000 // can't zoom in below 10 seconds
   },
   yAxis:[
     {
@@ -662,8 +588,8 @@ new Highcharts.StockChart({
     {
 color: '#5E7BE2',
 name: 'All',
-data: [[1794636616000, 0], [1794636617000, 3], [1794636618000, 2], [1794636619000, 3], [1794636620000, 2]],
-tooltip: { yDecimals: 0, ySuffix: '', valueDecimals: 0 }
+data: [[1797315640000, 1], [1797315641000, 2], [1797315642000, 3], [1797315643000, 2], [1797315644000, 2]],
+tooltip: { valueDecimals: 0 }
 ,type: 'area'
 }
   ]
@@ -675,21 +601,14 @@ new Highcharts.StockChart({
     zoomType: 'x',
     marginBottom: 60
   },
-  credits: { enabled: false },
   legend: {
     enabled: true,
     floating: true,
-    y: -65,
-    borderWidth: 0,
-    itemStyle: { fontWeight: "normal" },
-    symbolRadius: 0
+    y: -65
   },
   title: {
-    text: '<span class="chart_title">Number of responses per second</span>',
+    text: '\x3cspan class=\"chart_title\"\x3eNumber of responses per second\x3c/span\x3e',
     useHTML: true
-  },
-  navigator: {
-    maskInside: false
   },
   rangeSelector: {
     buttonSpacing: 0,
@@ -700,42 +619,28 @@ new Highcharts.StockChart({
       'stroke-width': 0.25,
       style: {
         color: '#000000',
-        fontWeight: 'bold',
+        fontWeight: 'bold'
       },
       states: {
-        stroke: '#000000',
-        'stroke-width': 0.25,
         hover: {
           fill: '#92918C',
-          style: { color: 'black' }
-         },
-         select: {
+          style: { color: 'black', fontWeight: 'bold' }
+        },
+        select: {
           fill: '#FFA900',
           style: { color: 'white' }
         }
       }
     },
-    buttons : [
-      {
-        type : 'minute',
-        count : 1,
-        text : '1m'
-      }, {
-        type : 'minute',
-        count : 10,
-        text : '10m'
-      }, {
-        type : 'hour',
-        count : 1,
-        text : '1h'
-      }, {
-        type : 'all',
-        count : 1,
-        text : 'All'
-      }
+    labelStyle: { color: '#8b897d' },
+    buttons: [
+      { type: 'minute', count: 1, text: '1m' },
+      { type: 'minute', count: 10, text: '10m' },
+      { type: 'hour', count: 1, text: '1h' },
+      { type: 'all', count: 1, text: 'All' }
     ],
-    selected : 3,
-    inputEnabled : false
+    selected: 3,
+    inputEnabled: false
   },
   plotOptions: {
     series: {
@@ -748,7 +653,7 @@ new Highcharts.StockChart({
   xAxis: {
     type: 'datetime',
     ordinal: false,
-    maxZoom: 10000 // three days
+    minRange: 10000 // can't zoom in below 10 seconds
   },
   yAxis:[
     {
@@ -762,22 +667,22 @@ new Highcharts.StockChart({
     {
 color: '#5E7BE2',
 name: 'All',
-data: [[1794636616000, 0], [1794636617000, 3], [1794636618000, 2], [1794636619000, 2], [1794636620000, 3]],
-tooltip: { yDecimals: 0, ySuffix: '', valueDecimals: 0 }
+data: [[1797315640000, 1], [1797315641000, 2], [1797315642000, 2], [1797315643000, 2], [1797315644000, 3]],
+tooltip: { valueDecimals: 0 }
 
 },
 {
 color: '#68b65c',
 name: 'OK',
-data: [[1794636616000, 0], [1794636617000, 3], [1794636618000, 2], [1794636619000, 2], [1794636620000, 3]],
-tooltip: { yDecimals: 0, ySuffix: '', valueDecimals: 0 }
+data: [[1797315640000, 1], [1797315641000, 2], [1797315642000, 2], [1797315643000, 2], [1797315644000, 3]],
+tooltip: { valueDecimals: 0 }
 ,type: 'area'
 },
 {
 color: '#f15b4f',
 name: 'KO',
-data: [[1794636616000, 0], [1794636617000, 0], [1794636618000, 0], [1794636619000, 0], [1794636620000, 0]],
-tooltip: { yDecimals: 0, ySuffix: '', valueDecimals: 0 }
+data: [[1797315640000, 0], [1797315641000, 0], [1797315642000, 0], [1797315643000, 0], [1797315644000, 0]],
+tooltip: { valueDecimals: 0 }
 ,type: 'area'
 },
 {
@@ -787,7 +692,7 @@ data: [
   {name: 'OK', y: 10, color: '#68b65c'},
   {name: 'KO', y: 0, color: '#f15b4f'}
 ],
-center: [775, -40],
+center: ['87.37%', -40], // relative to the plot width, so it follows the chart width
 size: 70,
 showInLegend: false,
 dataLabels: { enabled: false },
@@ -799,11 +704,10 @@ dataGrouping: { enabled: false }
 new Highcharts.Chart({
   chart: {
     renderTo: 'responseTimeScatterContainerId',
-    defaultSeriesType: 'scatter',
+    type: 'scatter',
     zoomType: 'xy',
     marginBottom: 90
   },
-  credits: { enabled: false },
   xAxis: {
     title: {
       enabled: true,
@@ -816,7 +720,7 @@ new Highcharts.Chart({
     min: 0
   },
   title: {
-    text: '<span class="chart_title">Response Time against Global Throughput</span>',
+    text: '\x3cspan class=\"chart_title\"\x3eResponse Time against Global Throughput\x3c/span\x3e',
     useHTML: true
   },
   yAxis: {
@@ -831,9 +735,7 @@ new Highcharts.Chart({
   legend: {
     enabled: true,
     floating: true,
-    y: 0,
-    borderWidth: 0,
-    itemStyle: { fontWeight: "normal" },
+    y: 0
   },
   plotOptions: {
     scatter: {
@@ -859,7 +761,7 @@ type: 'scatter',
 color: '#68b65c',
 name: 'OK',
 data: [
-[11,5],[11,4],[13,4],[14,20]
+[6,7],[9,5],[10,3],[12,4],[13,3]
 ]},
 	  {
 type: 'scatter',

@@ -3,48 +3,22 @@
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <link rel="stylesheet" href="res/karate-report.css"/>
     <link rel="icon" href="res/favicon.ico"/>
     <link rel="stylesheet" href="https://unpkg.com/vis-timeline@7/styles/vis-timeline-graph2d.min.css"/>
+    <!-- after vis's stylesheet: the vis overrides in karate-report.css win at equal specificity -->
+    <link rel="stylesheet" href="res/karate-report.css"/>
     <script src="https://unpkg.com/vis-timeline@7/standalone/umd/vis-timeline-graph2d.min.js"></script>
-    <script src="res/alpine.min.js" defer></script>
-    <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('karate-theme') || 'light');</script>
+    <!-- See karate-summary.html: theme before paint, components registered on alpine:init,
+         CSP build of Alpine. The vis-timeline overrides live in karate-report.css
+         (etc/tailwind/input.css), not an inline style block, for a strict style-src. -->
+    <script src="res/karate-report.js"></script>
+    <script src="res/alpine-csp.min.js" defer></script>
     
     <title>Karate Timeline</title>
-    <style>
-        #timeline {
-            width: 100%;
-            /* Cap so the Slowest scenarios panel below stays visible without
-               scrolling past a full-viewport gantt. vis-timeline auto-scrolls
-               internally when content exceeds the height. */
-            max-height: 60vh;
-            min-height: 320px;
-        }
-        .vis-item.failed { background-color: #dc2626 !important; border-color: #b91c1c !important; color: white !important; }
-        .vis-item.passed { background-color: #16a34a !important; border-color: #15803d !important; color: white !important; }
-        .vis-label { font-size: 0.9rem; }
-        .vis-item-content { font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        /* Light mode — soften vis-timeline's default greys to match the D20 surface palette. */
-        .vis-timeline { border-color: #e2e8f0; }
-        .vis-labelset .vis-label { background-color: #f8fafc; color: #0f172a; border-color: #e2e8f0; }
-        .vis-time-axis .vis-text { color: #475569; }
-        .vis-time-axis .vis-grid.vis-minor { border-color: #e2e8f0; }
-        .vis-time-axis .vis-grid.vis-major { border-color: #cbd5e1; }
-        /* Dark mode for vis-timeline (we set data-theme on <html>) */
-        [data-theme="dark"] .vis-timeline { border-color: #475569; }
-        [data-theme="dark"] .vis-panel.vis-background,
-        [data-theme="dark"] .vis-panel.vis-center { background-color: #1e293b; }
-        [data-theme="dark"] .vis-labelset .vis-label {
-            background-color: #334155; color: #f1f5f9; border-color: #475569;
-        }
-        [data-theme="dark"] .vis-time-axis .vis-text { color: #cbd5e1; }
-        [data-theme="dark"] .vis-time-axis .vis-grid.vis-minor { border-color: #475569; }
-        [data-theme="dark"] .vis-time-axis .vis-grid.vis-major { border-color: #64748b; }
-    </style>
 </head>
-<body class="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-sans antialiased" x-data="KarateReport.timelineData()">
+<body class="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 font-sans antialiased" x-data="karateTimeline">
     <!-- Karate report inline SVG sprite (Heroicons v2, MIT). Spliced into the KARATE_ICONS placeholder by HtmlReportWriter. -->
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<svg xmlns="http://www.w3.org/2000/svg" class="hidden" width="0" height="0" aria-hidden="true">
 
     <!-- Status: passed -->
     <symbol id="icon-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -148,10 +122,10 @@
              Speedup is threshold-gated — see speedup getter in karate-report.js. -->
         <div class="grid grid-cols-1 gap-4 mb-5"
              :class="speedup ? 'sm:grid-cols-3' : 'sm:grid-cols-2'"
-             x-show="data.summary?.scenario_count || data.summary?.duration_millis">
+             x-show="summary.scenario_count || summary.duration_millis">
             <div class="rounded-lg p-4 border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
                 <div class="text-sm text-slate-500 dark:text-slate-400">Scenarios</div>
-                <div class="text-3xl font-bold mt-1 tabular-nums" x-text="data.summary?.scenario_count || 0">0</div>
+                <div class="text-3xl font-bold mt-1 tabular-nums" x-text="summary.scenario_count || 0">0</div>
                 <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">total executed</div>
             </div>
             <div class="rounded-lg p-4 border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50" x-show="speedup">
@@ -204,7 +178,6 @@
         <a href="https://docs.karatelabs.io/" target="_blank" rel="noopener" class="hover:text-accent">Documentation</a>
     </footer>
 
-    <script src="res/karate-report.js"></script>
-    <script id="karate-data" type="application/json">{"env":null,"reportDate":"2026-11-14 06:09:46","threads":3,"karateVersion":"2.1.4","summary":{"feature_count":9,"feature_passed":9,"feature_failed":0,"scenario_count":14,"scenario_passed":14,"scenario_failed":0,"scenario_skipped":0,"duration_millis":2783,"status":"passed"},"groups":[{"id":1,"content":"Thread 3"},{"id":2,"content":"Thread 1"},{"id":3,"content":"Thread 2"}],"items":[{"id":1,"group":1,"content":"interop[1:4]","start":1794636586167,"end":1794636586211,"title":"interop[1:4] 06:09:46.167 (45 ms) calling static method","className":"passed"},{"id":2,"group":2,"content":"interop[2:9]","start":1794636586167,"end":1794636586215,"title":"interop[2:9] 06:09:46.167 (49 ms)","className":"passed"},{"id":3,"group":3,"content":"cart[1:6]","start":1794636586167,"end":1794636586235,"title":"cart[1:6] 06:09:46.167 (69 ms) The invoice adds up the cart","className":"passed"},{"id":4,"group":2,"content":"cart[2.1:31]","start":1794636586219,"end":1794636586220,"title":"cart[2.1:31] 06:09:46.219 (2 ms) A line of apple costs price times quantity","className":"passed"},{"id":5,"group":2,"content":"outline[1.1:13]","start":1794636586223,"end":1794636586920,"title":"outline[1.1:13] 06:09:46.223 (698 ms) using title: One","className":"passed"},{"id":6,"group":3,"content":"outline[1.2:13]","start":1794636586279,"end":1794636586919,"title":"outline[1.2:13] 06:09:46.279 (641 ms) using title: Two","className":"passed"},{"id":7,"group":3,"content":"outline[1.3:13]","start":1794636586923,"end":1794636586941,"title":"outline[1.3:13] 06:09:46.923 (19 ms) using title: Three","className":"passed"},{"id":8,"group":2,"content":"caller[1:8]","start":1794636586923,"end":1794636586959,"title":"caller[1:8] 06:09:46.923 (37 ms) create a todo via a helper, then verify it exists","className":"passed"},{"id":9,"group":2,"content":"match[1:4]","start":1794636586961,"end":1794636586965,"title":"match[1:4] 06:09:46.961 (5 ms) match examples","className":"passed"},{"id":10,"group":1,"content":"simple[1:7]","start":1794636586214,"end":1794636586985,"title":"simple[1:7] 06:09:46.214 (772 ms) simple crud flow","className":"passed"},{"id":11,"group":1,"content":"outline-csv[1.1:8]","start":1794636586987,"end":1794636586987,"title":"outline-csv[1.1:8] 06:09:46.987 (1 ms) dynamic 1","className":"passed"},{"id":12,"group":1,"content":"outline-csv[1.2:8]","start":1794636586988,"end":1794636586988,"title":"outline-csv[1.2:8] 06:09:46.988 (1 ms) dynamic 2","className":"passed"},{"id":13,"group":3,"content":"nested[1:11]","start":1794636586943,"end":1794636587017,"title":"nested[1:11] 06:09:46.943 (75 ms) create several todos by chaining helpers","className":"passed"},{"id":14,"group":2,"content":"simple[1:7]","start":1794636586967,"end":1794636588843,"title":"simple[1:7] 06:09:46.967 (1877 ms) add and verify a todo","className":"passed"}],"scenarios":[{"featureFileName":"interop","featureHtmlName":"app.api.interop.interop","refId":"[1:4]","name":"calling static method","durationMillis":45,"passed":true},{"featureFileName":"interop","featureHtmlName":"app.api.interop.interop","refId":"[2:9]","name":null,"durationMillis":49,"passed":true},{"featureFileName":"cart","featureHtmlName":"app.api.cart.cart","refId":"[1:6]","name":"The invoice adds up the cart","durationMillis":69,"passed":true},{"featureFileName":"cart","featureHtmlName":"app.api.cart.cart","refId":"[2.1:31]","name":"A line of apple costs price times quantity","durationMillis":2,"passed":true},{"featureFileName":"outline","featureHtmlName":"app.api.data.outline","refId":"[1.1:13]","name":"using title: One","durationMillis":698,"passed":true},{"featureFileName":"outline","featureHtmlName":"app.api.data.outline","refId":"[1.2:13]","name":"using title: Two","durationMillis":641,"passed":true},{"featureFileName":"outline","featureHtmlName":"app.api.data.outline","refId":"[1.3:13]","name":"using title: Three","durationMillis":19,"passed":true},{"featureFileName":"caller","featureHtmlName":"app.api.call.caller","refId":"[1:8]","name":"create a todo via a helper, then verify it exists","durationMillis":37,"passed":true},{"featureFileName":"match","featureHtmlName":"app.api.match.match","refId":"[1:4]","name":"match examples","durationMillis":5,"passed":true},{"featureFileName":"simple","featureHtmlName":"app.api.simple.simple","refId":"[1:7]","name":"simple crud flow","durationMillis":772,"passed":true},{"featureFileName":"outline-csv","featureHtmlName":"app.api.data.outline-csv","refId":"[1.1:8]","name":"dynamic 1","durationMillis":1,"passed":true},{"featureFileName":"outline-csv","featureHtmlName":"app.api.data.outline-csv","refId":"[1.2:8]","name":"dynamic 2","durationMillis":1,"passed":true},{"featureFileName":"nested","featureHtmlName":"app.api.call.nested","refId":"[1:11]","name":"create several todos by chaining helpers","durationMillis":75,"passed":true},{"featureFileName":"simple","featureHtmlName":"app.ui.simple.simple","refId":"[1:7]","name":"add and verify a todo","durationMillis":1877,"passed":true}],"serialDurationMillis":4291}</script>
+    <script id="karate-data" type="application/json">{"env":null,"reportDate":"2026-12-15 06:20:10","threads":3,"karateVersion":"2.1.5","summary":{"feature_count":9,"feature_passed":9,"feature_failed":0,"scenario_count":14,"scenario_passed":14,"scenario_failed":0,"scenario_skipped":0,"scenario_cancelled":0,"duration_millis":2142,"status":"passed"},"groups":[{"id":1,"content":"Thread 1"},{"id":2,"content":"Thread 2"},{"id":3,"content":"Thread 3"}],"items":[{"id":1,"group":1,"content":"cart[1:6]","start":1797315611001,"end":1797315611068,"title":"cart[1:6] 06:20:11.001 (68 ms) The invoice adds up the cart","className":"passed"},{"id":2,"group":2,"content":"cart[2.1:31]","start":1797315611000,"end":1797315611024,"title":"cart[2.1:31] 06:20:11.000 (25 ms) A line of apple costs price times quantity","className":"passed"},{"id":3,"group":3,"content":"outline[1.1:13]","start":1797315611001,"end":1797315611420,"title":"outline[1.1:13] 06:20:11.001 (420 ms) using title: One","className":"passed"},{"id":4,"group":2,"content":"outline[1.2:13]","start":1797315611028,"end":1797315611420,"title":"outline[1.2:13] 06:20:11.028 (393 ms) using title: Two","className":"passed"},{"id":5,"group":1,"content":"outline[1.3:13]","start":1797315611070,"end":1797315611420,"title":"outline[1.3:13] 06:20:11.070 (351 ms) using title: Three","className":"passed"},{"id":6,"group":3,"content":"caller[1:8]","start":1797315611423,"end":1797315611450,"title":"caller[1:8] 06:20:11.423 (28 ms) create a todo via a helper, then verify it exists","className":"passed"},{"id":7,"group":2,"content":"interop[1:4]","start":1797315611423,"end":1797315611429,"title":"interop[1:4] 06:20:11.423 (7 ms) calling static method","className":"passed"},{"id":8,"group":2,"content":"interop[2:9]","start":1797315611432,"end":1797315611476,"title":"interop[2:9] 06:20:11.432 (45 ms)","className":"passed"},{"id":9,"group":2,"content":"match[1:4]","start":1797315611478,"end":1797315611488,"title":"match[1:4] 06:20:11.478 (11 ms) match examples","className":"passed"},{"id":10,"group":1,"content":"nested[1:11]","start":1797315611422,"end":1797315611497,"title":"nested[1:11] 06:20:11.422 (76 ms) create several todos by chaining helpers","className":"passed"},{"id":11,"group":1,"content":"outline-csv[1.1:8]","start":1797315611499,"end":1797315611505,"title":"outline-csv[1.1:8] 06:20:11.499 (7 ms) dynamic 1","className":"passed"},{"id":12,"group":1,"content":"outline-csv[1.2:8]","start":1797315611507,"end":1797315611507,"title":"outline-csv[1.2:8] 06:20:11.507 (1 ms) dynamic 2","className":"passed"},{"id":13,"group":3,"content":"simple[1:7]","start":1797315611452,"end":1797315611521,"title":"simple[1:7] 06:20:11.452 (70 ms) simple crud flow","className":"passed"},{"id":14,"group":2,"content":"simple[1:7]","start":1797315611489,"end":1797315613019,"title":"simple[1:7] 06:20:11.489 (1531 ms) add and verify a todo","className":"passed"}],"scenarios":[{"featureFileName":"cart","featureHtmlName":"app.api.cart.cart","refId":"[1:6]","name":"The invoice adds up the cart","durationMillis":68,"passed":true},{"featureFileName":"cart","featureHtmlName":"app.api.cart.cart","refId":"[2.1:31]","name":"A line of apple costs price times quantity","durationMillis":25,"passed":true},{"featureFileName":"outline","featureHtmlName":"app.api.data.outline","refId":"[1.1:13]","name":"using title: One","durationMillis":420,"passed":true},{"featureFileName":"outline","featureHtmlName":"app.api.data.outline","refId":"[1.2:13]","name":"using title: Two","durationMillis":393,"passed":true},{"featureFileName":"outline","featureHtmlName":"app.api.data.outline","refId":"[1.3:13]","name":"using title: Three","durationMillis":351,"passed":true},{"featureFileName":"caller","featureHtmlName":"app.api.call.caller","refId":"[1:8]","name":"create a todo via a helper, then verify it exists","durationMillis":28,"passed":true},{"featureFileName":"interop","featureHtmlName":"app.api.interop.interop","refId":"[1:4]","name":"calling static method","durationMillis":7,"passed":true},{"featureFileName":"interop","featureHtmlName":"app.api.interop.interop","refId":"[2:9]","name":null,"durationMillis":45,"passed":true},{"featureFileName":"match","featureHtmlName":"app.api.match.match","refId":"[1:4]","name":"match examples","durationMillis":11,"passed":true},{"featureFileName":"nested","featureHtmlName":"app.api.call.nested","refId":"[1:11]","name":"create several todos by chaining helpers","durationMillis":76,"passed":true},{"featureFileName":"outline-csv","featureHtmlName":"app.api.data.outline-csv","refId":"[1.1:8]","name":"dynamic 1","durationMillis":7,"passed":true},{"featureFileName":"outline-csv","featureHtmlName":"app.api.data.outline-csv","refId":"[1.2:8]","name":"dynamic 2","durationMillis":1,"passed":true},{"featureFileName":"simple","featureHtmlName":"app.api.simple.simple","refId":"[1:7]","name":"simple crud flow","durationMillis":70,"passed":true},{"featureFileName":"simple","featureHtmlName":"app.ui.simple.simple","refId":"[1:7]","name":"add and verify a todo","durationMillis":1531,"passed":true}],"serialDurationMillis":3033}</script>
 </body>
 </html>
